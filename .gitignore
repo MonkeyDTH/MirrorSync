@@ -28,3 +28,6 @@ dist-ssr
 
 # 临时文件（截图、调研、参考源码等）
 /tmp
+
+# 文档是独立的 Gitea 私有仓库 TH/MirrorSync-docs（doc-standard 公开模式），不进本仓库
+/docs
