@@ -49,6 +49,16 @@ pub fn delete_pair(app: AppHandle, id: String) -> Result<(), String> {
     save_config(&app, &config)
 }
 
+// 批量设置勾选状态：一次读改写，避免前端逐个 update_pair 反复写配置
+#[tauri::command]
+pub fn set_selected(app: AppHandle, ids: Vec<String>, selected: bool) -> Result<(), String> {
+    let mut config = load_config(&app)?;
+    for pair in config.pairs.iter_mut().filter(|p| ids.contains(&p.id)) {
+        pair.selected = selected;
+    }
+    save_config(&app, &config)
+}
+
 // async + spawn_blocking：同步是长时间阻塞的文件 IO，非 async 命令会在主线程执行导致窗口无响应；
 // 放进阻塞线程池，既不占主线程也不占异步运行时的工作线程
 #[tauri::command]

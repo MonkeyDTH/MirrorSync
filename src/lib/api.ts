@@ -12,6 +12,9 @@ export const updatePair = (pair: SyncPair) => invoke<void>("update_pair", { pair
 
 export const deletePair = (id: string) => invoke<void>("delete_pair", { id });
 
+export const setSelected = (ids: string[], selected: boolean) =>
+  invoke<void>("set_selected", { ids, selected });
+
 export const syncPairs = (pairIds: string[]) =>
   invoke<SyncResult[]>("sync_pairs", { pairIds: pairIds });
 

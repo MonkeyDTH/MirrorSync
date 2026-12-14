@@ -13,6 +13,7 @@ pub fn run() {
             commands::add_pair,
             commands::update_pair,
             commands::delete_pair,
+            commands::set_selected,
             commands::sync_pairs,
         ])
         .run(tauri::generate_context!())

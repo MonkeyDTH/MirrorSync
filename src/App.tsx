@@ -14,6 +14,7 @@ import {
   deletePair,
   listPairs,
   onSyncProgress,
+  setSelected,
   syncPairs,
   updatePair,
 } from "./lib/api";
@@ -75,16 +76,35 @@ function App() {
   const allSelected = pairs.length > 0 && selectedCount === pairs.length;
 
   const toggleAll = async (checked: boolean) => {
-    const updated = pairs.map((p) => ({ ...p, selected: checked }));
-    setPairs(updated);
-    await Promise.all(updated.map((p) => updatePair(p)));
+    // 只对实际发生变化的项提交，并记住原值以便失败回滚
+    const affected = pairs.filter((p) => p.selected !== checked);
+    if (affected.length === 0) return;
+    setPairs((prev) => prev.map((p) => ({ ...p, selected: checked })));
+    try {
+      await setSelected(affected.map((p) => p.id), checked);
+    } catch (e) {
+      const previous = new Map(affected.map((p) => [p.id, p.selected]));
+      setPairs((prev) =>
+        prev.map((p) => {
+          const old = previous.get(p.id);
+          return old === undefined ? p : { ...p, selected: old };
+        }),
+      );
+      toast.error(`保存勾选状态失败: ${e}`);
+    }
   };
 
   const togglePair = async (id: string, checked: boolean) => {
-    const updated = pairs.map((p) => (p.id === id ? { ...p, selected: checked } : p));
-    setPairs(updated);
-    const target = updated.find((p) => p.id === id);
-    if (target) await updatePair(target);
+    const previous = pairs.find((p) => p.id === id)?.selected;
+    setPairs((prev) => prev.map((p) => (p.id === id ? { ...p, selected: checked } : p)));
+    try {
+      await setSelected([id], checked);
+    } catch (e) {
+      setPairs((prev) =>
+        prev.map((p) => (p.id === id && previous !== undefined ? { ...p, selected: previous } : p)),
+      );
+      toast.error(`保存勾选状态失败: ${e}`);
+    }
   };
 
   const handleSubmit = async (data: {
