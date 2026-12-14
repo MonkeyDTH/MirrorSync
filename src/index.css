@@ -1,61 +1,12 @@
 @import "tailwindcss";
-@import "./tokens.css";
-@import "./theme.css";
-@import "./fonts.css";
-@import "./tailwind.css";
+@import "./styles/tokens.css";
+@import "./styles/base.css";
 
-/*
- * 色彩、字体、字号与圆角全部来自 design-system，本文件不再定义任何色值。
- *
- * tokens.css 的 :root 是非分层样式，无条件压过 Tailwind 的 @layer theme —— 因此
- * text-sm / rounded-lg / font-mono 这些 utility 拿到的就是设计系统的值，不需要桥接。
- * tailwind.css 只负责把 65 个语义角色映射进 --color-* 命名空间（bg-surface / text-text …）。
- */
-
-/* --font-display 不在 Tailwind 的 font-* 命名空间里，桥接层也只映射颜色，所以单给一个类。
-   字体契约约定它只用于 --text-lg 及以上：更小的字号里楷体辨识度低于黑体。 */
-.font-display {
-  font-family: var(--font-display);
-}
-
-body {
-  margin: 0;
-  font-family: var(--font-body);
-  background-color: var(--bg);
-  color: var(--text);
-}
-
-::selection {
-  background-color: var(--accent-bg);
-  color: var(--text);
-}
-
-/* 细窄滚动条，弱化存在感 */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-thumb {
-  background-color: var(--border-input);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-track {
-  background-color: transparent;
-}
-
-@keyframes overlay-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes overlay-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-@keyframes dialog-in {
-  from { opacity: 0; scale: 0.97; }
-  to { opacity: 1; scale: 1; }
-}
-@keyframes dialog-out {
-  from { opacity: 1; scale: 1; }
-  to { opacity: 0; scale: 0.97; }
+/* Inter 数字子集：只含 ASCII 与 ¥·–—…，数字、耗时用；中文回退到系统字体 */
+@font-face {
+  font-family: "Inter Num";
+  src: url("./fonts/inter/inter-num.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }

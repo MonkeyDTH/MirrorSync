@@ -6,6 +6,20 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MirrorSync</title>
+    <!-- 首帧前确定主题（浅色 / 深色 / 跟随系统），避免闪白或闪黑；键名与 src/lib/theme.ts 保持一致 -->
+    <script>
+      (function () {
+        var mode = "system";
+        try {
+          var stored = localStorage.getItem("mirrorsync-theme");
+          if (stored === "light" || stored === "dark" || stored === "system") mode = stored;
+        } catch (e) {}
+        var dark =
+          mode === "dark" ||
+          (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
   </head>
 
   <body>

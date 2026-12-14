@@ -50,27 +50,36 @@ export function UpdateDialog({ update, syncing, onClose }: Props) {
     }
   };
 
-  const percent = progress && progress.total > 0 ? Math.min(100, (progress.downloaded / progress.total) * 100) : 0;
+  const percent =
+    progress && progress.total > 0 ? Math.min(100, (progress.downloaded / progress.total) * 100) : 0;
 
   return (
     // 下载中不允许关闭，避免用户误以为已取消
     <Dialog open={update !== null} onOpenChange={(open) => !open && !downloading && onClose()}>
-      <DialogContent>
+      <DialogContent
+        onOpenAutoFocus={(e) => {
+          // 焦点落在对话框本身，避免一打开就在「稍后」上显示焦点环
+          e.preventDefault();
+          (e.currentTarget as HTMLElement).focus();
+        }}
+      >
         <DialogHeader>
-          <DialogTitle>发现新版本 v{update?.version}</DialogTitle>
-          <p className="mt-1 text-xs text-text-tertiary">当前版本 v{update?.currentVersion}</p>
+          <DialogTitle>
+            发现新版本 <span className="num">v{update?.version}</span>
+          </DialogTitle>
+          <p className="mt-1 text-xs text-ink-3">
+            当前版本 <span className="num">v{update?.currentVersion}</span>
+          </p>
         </DialogHeader>
 
         {update?.body && (
-          <div className="max-h-64 space-y-4 overflow-y-auto break-words">
+          <div className="max-h-64 space-y-4 overflow-y-auto break-words pr-1">
             {parseNotes(update.body).map((section, i) => (
               <div key={i}>
                 {section.title && (
-                  <h4 className="mb-1.5 font-mono text-xs uppercase tracking-wide text-text-tertiary">
-                    {section.title}
-                  </h4>
+                  <h4 className="mb-1.5 text-xs font-medium text-ink-3">{section.title}</h4>
                 )}
-                <ul className="list-disc space-y-1 pl-5 text-sm text-text-secondary marker:text-text-tertiary">
+                <ul className="list-disc space-y-1 pl-5 text-sm text-ink-2 marker:text-ink-3">
                   {section.items.map((item, j) => (
                     <li key={j}>{item}</li>
                   ))}
@@ -82,22 +91,27 @@ export function UpdateDialog({ update, syncing, onClose }: Props) {
 
         {progress && (
           <div className="mt-4 space-y-1.5">
-            <div className="h-1 w-full overflow-hidden rounded-full bg-surface-sunken">
-              <div className="h-full rounded-full bg-accent transition-all duration-200" style={{ width: `${percent}%` }} />
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+              <div
+                className="h-full rounded-full bg-accent transition-[width] duration-200"
+                style={{ width: `${percent}%` }}
+              />
             </div>
-            <p className="font-mono text-xs text-text-tertiary">
+            <p className="num text-xs text-ink-3">
               {formatMB(progress.downloaded)}
               {progress.total > 0 && ` / ${formatMB(progress.total)}`}
             </p>
           </div>
         )}
 
-        <DialogFooter className="items-center">
-          {syncing && !downloading && <span className="mr-auto text-xs text-text-tertiary">同步完成后再更新</span>}
-          <Button variant="outline" size="sm" onClick={onClose} disabled={downloading}>
+        <DialogFooter>
+          {syncing && !downloading && (
+            <span className="mr-auto text-xs text-ink-3">同步完成后再更新</span>
+          )}
+          <Button variant="ghost" onClick={onClose} disabled={downloading}>
             稍后
           </Button>
-          <Button size="sm" onClick={install} disabled={syncing || downloading}>
+          <Button onClick={install} disabled={syncing || downloading}>
             {downloading ? "正在下载…" : "立即更新"}
           </Button>
         </DialogFooter>

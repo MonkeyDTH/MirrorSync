@@ -1,0 +1,91 @@
+/* 项目自有设计 token（浅色 / 深色）
+   data-theme 由 index.html 内联脚本在首帧前写入。映射到 Tailwind 工具类用 @theme inline，
+   这样 utility 输出的是 var(--*) 引用，深色只需覆盖变量本身。 */
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-hover: var(--ink-hover);
+  --color-on-ink: var(--on-ink);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-bg: var(--danger-bg);
+  --color-focus-ring: var(--focus-ring);
+  --color-scrim: var(--scrim);
+
+  --radius-tag: 8px;
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-sheet: 24px;
+
+  --shadow-card: var(--elev-card);
+  --shadow-float: var(--elev-float);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "MiSans",
+    "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --font-num: "Inter Num", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI",
+    "Microsoft YaHei", system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+
+  --bg: oklch(97.2% 0.006 85);
+  --surface: oklch(100% 0 0);
+  --muted: oklch(94.5% 0.006 85);
+  --line: oklch(92% 0.006 85);
+  --ink: oklch(21% 0.008 270);
+  --ink-2: oklch(47% 0.01 270);
+  --ink-3: oklch(52% 0.01 270); /* 在卡片与页面底上均 ≥ 4.5:1 */
+  --ink-hover: color-mix(in oklab, var(--ink) 88%, var(--surface));
+  --on-ink: oklch(99% 0 0);
+  --accent: oklch(48% 0.084 180);
+  --accent-soft: color-mix(in oklab, var(--accent) 12%, var(--surface));
+  --success: oklch(53% 0.13 155);
+  --warning: oklch(60% 0.13 70);
+  --danger: oklch(57% 0.2 25);
+  --danger-ink: oklch(48% 0.17 25);
+  --danger-bg: color-mix(in oklab, var(--danger) 8%, var(--surface));
+  --focus-ring: oklch(48% 0.084 180);
+  --scrim: oklch(15% 0.01 75 / 0.4);
+
+  --elev-card: 0 1px 2px oklch(0% 0 0 / 0.05);
+  --elev-float: 0 0 0 1px oklch(0% 0 0 / 0.05), 0 8px 24px oklch(0% 0 0 / 0.1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: oklch(16% 0.005 75);
+  --surface: oklch(21% 0.007 75);
+  --muted: oklch(25.5% 0.008 75);
+  --line: oklch(28% 0.008 75);
+  --ink: oklch(96% 0.004 75);
+  --ink-2: oklch(76% 0.01 75);
+  --ink-3: oklch(63% 0.01 75); /* 在卡片与页面底上均 ≥ 4.5:1 */
+  --ink-hover: color-mix(in oklab, var(--ink) 86%, var(--surface));
+  --on-ink: oklch(17% 0.005 75);
+  --accent: oklch(68% 0.1 180);
+  --accent-soft: color-mix(in oklab, var(--accent) 22%, var(--surface));
+  --success: oklch(68% 0.13 155);
+  --warning: oklch(76% 0.14 70);
+  --danger: oklch(66% 0.19 25);
+  --danger-ink: oklch(76% 0.14 25);
+  --danger-bg: color-mix(in oklab, var(--danger) 14%, var(--surface));
+  --focus-ring: oklch(68% 0.1 180);
+  --scrim: oklch(0% 0 0 / 0.55);
+
+  --elev-card: 0 0 0 1px oklch(100% 0 0 / 0.04);
+  --elev-float: 0 0 0 1px oklch(100% 0 0 / 0.08), 0 8px 24px oklch(0% 0 0 / 0.4);
+}
